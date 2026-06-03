@@ -1,14 +1,20 @@
+import { useSelector } from "react-redux";
 
 const NavBar = () => {
+  const user = useSelector((store)=>store.user)
+  console.log(user);
     return (
     <>
      <div className="navbar bg-secondary shadow-sm ">
   <div className="flex-1">
     <a className="btn btn-ghost text-xl bg-base-100">DevTinder</a>
   </div>
-  <div className="flex gap-2">
-    <input type="text" placeholder="Search" className="input input-bordered w-24 md:w-auto" />
-    <div className="dropdown dropdown-end">
+  <div className="flex gap-2" >
+   
+    {user && (<div className="dropdown dropdown-end">
+      <span className="text-lg font-semibold m-2">
+      Welcome {user && user.data.firstName}
+    </span>
       <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
         <div className="w-10 rounded-full">
           <img
@@ -28,7 +34,7 @@ const NavBar = () => {
         <li><a>Settings</a></li>
         <li><a>Logout</a></li>
       </ul>
-    </div>
+    </div>)}
   </div>
 </div>
     </>
