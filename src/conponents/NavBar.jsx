@@ -53,7 +53,12 @@ const NavBar = () => {
             <span className="badge">New</span>
           </Link>
         </li>
-        <li><Link to="/connections">Connections</Link></li>
+        <li>
+          <Link to="/connections">Connections</Link>
+        </li>
+        <li>
+          <Link to="/requests">Pending Request</Link>
+        </li>
         
         <li><a onClick={handlelogout}>Logout</a></li>
       </ul>

@@ -11,7 +11,8 @@ const Feed = () => {
   const dispatch = useDispatch();
 
   const getFeed = async () => {
-    if (feed) return;
+    
+  
     try {
       const res = await axios.get(BASE_URL + "/user/feed", {
         withCredentials: true,
@@ -26,6 +27,10 @@ const Feed = () => {
   useEffect(() => {
     getFeed();
   }, []);
+
+
+    if(!feed || feed.length <=0) return <h1 className="flex justify-center m-10">You Have Seen All User</h1>
+
   return (
     feed && (<div className="flex justify-center m-10">
       <UserCard user={feed[0]}/>

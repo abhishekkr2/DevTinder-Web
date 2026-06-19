@@ -29,15 +29,16 @@ const Connections = () => {
       <h1 className="font-extrabold text-4xl">Connections</h1>
 
       {connections.map((connection) => {
-        const { firstName, lastName, photoUrl, age, gender, skills } =
+        const { firstName, lastName, photoUrl, age, gender, skills ,_id} =
           connection;
 
         return (
-          <div className=" flex gap-10 m-4 p-4 rounded-lg bg-base-300 w-1/2 justify-center mx-auto">
+          <div className=" flex gap-10 m-4 p-4 rounded-full bg-base-300 w-1/3 justify-center mx-auto"
+          key={_id}>
             <div>
               <img
                 alt="photo"
-                className="w-20 h-20 rounded-full"
+                className="w-20 h-20 rounded-full mr-5"
                 src={photoUrl}
               ></img>
             </div>
